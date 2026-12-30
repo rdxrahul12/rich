@@ -893,7 +893,7 @@ class Text(JupyterMixin):
             character (str): The character to pad with. Must be a string of length 1.
         """
         assert len(character) == 1, "Character must be a string of length 1"
-        if count:
+        if count > 0:
             pad_characters = character * count
             self.plain = f"{pad_characters}{self.plain}{pad_characters}"
             _Span = Span
@@ -910,7 +910,7 @@ class Text(JupyterMixin):
             character (str, optional): Character to pad with. Defaults to " ".
         """
         assert len(character) == 1, "Character must be a string of length 1"
-        if count:
+        if count > 0:
             self.plain = f"{character * count}{self.plain}"
             _Span = Span
             self._spans[:] = [
@@ -926,7 +926,7 @@ class Text(JupyterMixin):
             character (str, optional): Character to pad with. Defaults to " ".
         """
         assert len(character) == 1, "Character must be a string of length 1"
-        if count:
+        if count > 0:
             self.plain = f"{self.plain}{character * count}"
 
     def align(self, align: AlignMethod, width: int, character: str = " ") -> None:
