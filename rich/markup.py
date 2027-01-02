@@ -64,8 +64,17 @@ def escape(
         return f"{backslashes}{backslashes}\\{text}"
 
     markup = _escape(escape_backslashes, markup)
-    if markup.endswith("\\") and not markup.endswith("\\\\"):
-        return markup + "\\"
+
+    # Double any trailing run of backslashes. ``_parse`` consumes backslash
+    # runs immediately before a tag using ``divmod(len, 2)``; a trailing run
+    # that is not doubled would otherwise be halved or escape the following
+    # tag (see issue #4281). Only a single trailing backslash was handled
+    # before, which left runs of two or more broken.
+    trailing = 0
+    while trailing < len(markup) and markup[-1 - trailing] == "\\":
+        trailing += 1
+    if trailing:
+        markup += "\\" * trailing
 
     return markup
 

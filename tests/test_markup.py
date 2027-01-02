@@ -217,3 +217,12 @@ def test_render_meta():
 
     text = render("foo[@click=(1, 2, 3)]bar[/]baz")
     assert text.get_style_at_offset(console, 3).meta == {"@click": (1, 2, 3)}
+
+
+def test_escape_trailing_backslash_runs_before_tag():
+    # https://github.com/Textualize/rich/issues/4281
+    for n in (1, 2, 3, 4, 5, 6):
+        raw = "foo" + ("\\" * n)
+        combined = escape(raw) + "[bold]hi[/bold]"
+        out = render(combined)
+        assert out.plain == raw + "hi"
